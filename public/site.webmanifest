@@ -1,0 +1,11 @@
+{
+  "name": "WebLab",
+  "short_name": "WebLab",
+  "icons": [
+    { "src": "/favicon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ],
+  "theme_color": "#F0F2F6",
+  "background_color": "#F0F2F6",
+  "display": "standalone"
+}

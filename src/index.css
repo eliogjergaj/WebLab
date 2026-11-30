@@ -1,0 +1,81 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------
+   WebLab — minimal editorial design tokens
+   Paper-grey and white surfaces, navy ink, one blue accent,
+   square edges and hairline rules.
+   ------------------------------------------------------------------ */
+@theme {
+  --color-paper: #f0f2f6;
+  --color-ink: #0b1533;
+  --color-navy: #071b55;
+  --color-muted: #5a6480;
+  --color-line: #d8dde8;
+  --color-accent: #1677f2;
+  --color-accent-2: #2388ff;
+  --color-night: #050d24;
+
+  --font-display: 'Inter Tight Variable', 'Inter Tight', 'Segoe UI', system-ui, sans-serif;
+  --font-sans: 'Archivo Variable', 'Archivo', 'Segoe UI', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-paper font-sans text-[17px] leading-[1.6] text-ink antialiased sm:text-lg;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display font-medium text-ink;
+    letter-spacing: -0.022em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-accent); color: #fff; }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+  img { max-width: 100%; height: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.001ms !important; }
+}
+
+@utility wrap {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 1280px;
+  padding-inline: 1.25rem;
+  @media (width >= 40rem) { padding-inline: 2rem; }
+  @media (width >= 80rem) { padding-inline: 4rem; }
+}
+
+/* Type scale */
+@utility text-h1 {
+  font-size: clamp(2.35rem, 5vw, 4.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+@utility text-h2 {
+  font-size: clamp(1.85rem, 3.4vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+@utility text-h3 {
+  font-size: clamp(1.3rem, 2vw, 1.6rem);
+  line-height: 1.2;
+}
+
+/* Small uppercase section label */
+@utility label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
