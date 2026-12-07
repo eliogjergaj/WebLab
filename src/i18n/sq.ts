@@ -5,32 +5,33 @@
  */
 export const sq = {
   meta: {
-    siteTitleSuffix: 'WebLab',
+    /* Full page titles (≈50–60 characters) and descriptions (≈140–160) for Google.
+       {region} is replaced with siteConfig.business.region. */
     defaultTitle: 'WebLab — Ideja juaj. Ekspertiza jonë digjitale.',
     defaultDescription:
       'WebLab është studio digjitale që ndërton faqe interneti, dyqane online dhe menaxhon rrjetet sociale për biznese që duan të rriten.',
     home: {
-      title: 'WebLab — Ndërtojmë përvoja digjitale që rritin bizneset',
+      title: 'Web Design & Krijim Faqesh Interneti në {region} | WebLab',
       description:
-        'Faqe interneti biznesi, dyqane online dhe menaxhim strategjik i rrjeteve sociale. WebLab ju ndihmon të ndërtoni një prani digjitale më të fortë.',
+        'WebLab krijon faqe interneti profesionale, dyqane online dhe menaxhon rrjetet sociale për biznese në {region}. Dizajn modern, i shpejtë dhe gati për Google.',
     },
     services: {
-      title: 'Shërbimet',
+      title: 'Shërbime Web Design, E-commerce & Social Media | WebLab',
       description:
-        'Dizajn dhe zhvillim faqesh interneti, e-commerce, menaxhim i rrjeteve sociale dhe zgjidhje digjitale për biznesin tuaj.',
+        'Krijim faqesh interneti, dyqane online, menaxhim i rrjeteve sociale, ridizajn, mirëmbajtje dhe SEO. Zgjidhje digjitale të përshtatura për biznesin tuaj.',
     },
     about: {
-      title: 'Rreth nesh',
+      title: 'Rreth WebLab — Studio Web Design në {region}',
       description:
-        'WebLab është studio digjitale moderne që i ndihmon bizneset të rriten përmes teknologjisë dhe mendimit kreativ.',
+        'WebLab është studio digjitale në {region} që i ndihmon bizneset të rriten me faqe interneti, dyqane online dhe rrjete sociale të menduara mirë.',
     },
     contact: {
-      title: 'Kontakt',
-      description: 'Na tregoni për projektin tuaj. Ju kthejmë përgjigje me hapat e ardhshëm dhe një ofertë të qartë.',
+      title: 'Kontakt — Kërkoni Ofertë për Faqe Interneti | WebLab',
+      description: 'Na tregoni për projektin tuaj: faqe interneti, dyqan online ose rrjete sociale. Ju kthejmë përgjigje me hapat e ardhshëm dhe një ofertë të qartë.',
     },
-    privacy: { title: 'Politika e privatësisë', description: 'Si i trajton WebLab të dhënat që ndani me ne.' },
-    terms: { title: 'Kushtet e përdorimit', description: 'Kushtet e përdorimit të faqes së WebLab.' },
-    notFound: { title: 'Faqja nuk u gjet', description: 'Faqja që kërkuat nuk ekziston.' },
+    privacy: { title: 'Politika e privatësisë | WebLab', description: 'Si i mbledh, i përdor dhe i mbron WebLab të dhënat që ndani me ne përmes formularit të kontaktit.' },
+    terms: { title: 'Kushtet e përdorimit | WebLab', description: 'Kushtet e përdorimit të faqes së WebLab: përmbajtja, pronësia intelektuale dhe kufizimi i përgjegjësisë.' },
+    notFound: { title: 'Faqja nuk u gjet | WebLab', description: 'Faqja që kërkuat nuk ekziston ose është zhvendosur.' },
   },
 
   common: {
@@ -59,7 +60,7 @@ export const sq = {
   },
 
   hero: {
-    eyebrow: 'Studio digjitale',
+    eyebrow: 'Web design · Faqe interneti · E-commerce',
     note: 'Faqe interneti, dyqane online dhe rrjete sociale për biznese që duan të rriten.',
     titleLead: 'Ndërtojmë përvoja digjitale',
     titleAccent: 'që rritin bizneset.',

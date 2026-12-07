@@ -42,7 +42,8 @@ await markSquare(48, 3).png().toFile('public/favicon-48.png')
 const markPng = await markSquare(256, 8).png().toBuffer()
 await (await whiteToAlpha(markPng)).png().toFile('src/assets/brand/weblab-mark.png')
 
-const logo = await sharp(src).extract(full).resize({ width: 760 }).png().toBuffer()
-await sharp({ create: { width: 1200, height: 630, channels: 3, background: '#ffffff' } })
-  .composite([{ input: logo, gravity: 'center' }]).jpeg({ quality: 88 }).toFile('public/og-image.jpg')
+// Square-ish logo for Google structured data (schema.org logo)
+await sharp(src).extract(full).resize({ width: 600 }).extend({ top: 40, bottom: 40, left: 40, right: 40, background: WHITE }).png().toFile('public/logo.png')
+
+// The Open Graph images (public/og-image.jpg, og-image-en.jpg) are designed separately.
 console.log('done')

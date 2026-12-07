@@ -8,6 +8,8 @@ const vendor = (pkgs: string[]) => new RegExp(`node_modules/(${pkgs.join('|')})/
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   build: {
+    // used by scripts/prerender.mjs to preload each page's code
+    manifest: true,
     rolldownOptions: {
       output: {
         codeSplitting: {

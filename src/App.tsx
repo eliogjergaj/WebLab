@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react'
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
+import { Route, Routes, useLocation } from 'react-router-dom'
 import { Layout } from './components/layout/Layout'
 import { I18nProvider } from './i18n'
 import Home from './pages/Home'
@@ -30,34 +30,33 @@ function ScrollManager() {
   return null
 }
 
+/** The whole site. The router is supplied by main.tsx (browser) or entry-server.tsx (build-time prerender). */
 export default function App() {
   useEffect(() => {
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
   }, [])
   return (
-    <BrowserRouter>
-      <I18nProvider>
-        <ScrollManager />
-        <Layout>
-          <Suspense fallback={<div className="min-h-[100svh]" aria-busy="true" />}>
-            <Routes>
-              {/* Albanian (default) at the root, English under /en */}
-              {['', '/en'].map((p) => (
-                <Route key={p || 'sq'} path={p || '/'}>
-                  <Route index element={<Home />} />
-                  <Route path="services" element={<Services />} />
-                  <Route path="services/:slug" element={<ServiceDetail />} />
-                  <Route path="about" element={<About />} />
-                  <Route path="contact" element={<Contact />} />
-                  <Route path="privacy" element={<Legal kind="privacy" />} />
-                  <Route path="terms" element={<Legal kind="terms" />} />
-                  <Route path="*" element={<NotFound />} />
-                </Route>
-              ))}
-            </Routes>
-          </Suspense>
-        </Layout>
-      </I18nProvider>
-    </BrowserRouter>
+    <I18nProvider>
+      <ScrollManager />
+      <Layout>
+        <Suspense fallback={<div className="min-h-[100svh]" aria-busy="true" />}>
+          <Routes>
+            {/* Albanian (default) at the root, English under /en */}
+            {['', '/en'].map((p) => (
+              <Route key={p || 'sq'} path={p || '/'}>
+                <Route index element={<Home />} />
+                <Route path="services" element={<Services />} />
+                <Route path="services/:slug" element={<ServiceDetail />} />
+                <Route path="about" element={<About />} />
+                <Route path="contact" element={<Contact />} />
+                <Route path="privacy" element={<Legal kind="privacy" />} />
+                <Route path="terms" element={<Legal kind="terms" />} />
+                <Route path="*" element={<NotFound />} />
+              </Route>
+            ))}
+          </Routes>
+        </Suspense>
+      </Layout>
+    </I18nProvider>
   )
 }

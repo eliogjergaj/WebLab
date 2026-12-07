@@ -1,13 +1,10 @@
 import { PageIntro, Section } from '../components/ui/Section'
 import { siteConfig } from '../config/site'
-import { useSeo } from '../hooks/useSeo'
 import { useT } from '../i18n'
 
 export default function Legal({ kind }: { kind: 'privacy' | 'terms' }) {
   const t = useT()
   const doc = t.legal[kind]
-  const meta = t.meta[kind]
-  useSeo({ title: meta.title, description: meta.description })
 
   return (
     <>

@@ -18,8 +18,8 @@ export interface SocialLink {
 
 export const siteConfig = {
   name: 'WebLab',
-  /** Public URL without trailing slash. Can also be set via VITE_SITE_URL. */
-  url: (import.meta.env.VITE_SITE_URL as string | undefined) ?? '',
+  /** Public URL, e.g. https://weblab.al — set VITE_SITE_URL (see .env.example). Trailing slashes are removed. */
+  url: ((import.meta.env.VITE_SITE_URL as string | undefined) ?? '').trim().replace(/\/+$/, ''),
 
   contact: {
     /** e.g. 'hello@weblab.al' — leave '' to hide */
@@ -41,6 +41,19 @@ export const siteConfig = {
     { id: 'tiktok', label: 'TikTok', url: '' },
     { id: 'behance', label: 'Behance', url: '' },
   ] as SocialLink[],
+
+  /**
+   * Business details used for Google (page titles, structured data, Google Maps).
+   * Keep them identical to your Google Business Profile.
+   */
+  business: {
+    /** Shown in page titles, e.g. "Web Design … në Shqipëri". Change to your city (e.g. Tiranë / Tirana) if you prefer. */
+    region: { sq: 'Shqipëri', en: 'Albania' },
+    /** Postal address — fill in only if clients can visit you. Leave empty for a service-area business. */
+    address: { street: '', city: '', postalCode: '', country: 'AL' },
+    /** Countries you serve (English names, used by Google) */
+    areaServed: ['Albania'],
+  },
 
   form: {
     /**

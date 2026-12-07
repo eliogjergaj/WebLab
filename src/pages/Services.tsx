@@ -1,14 +1,12 @@
 import { ButtonLink, TextLink } from '../components/ui/Button'
 import { PageIntro, Section } from '../components/ui/Section'
 import { services } from '../data/services'
-import { useSeo } from '../hooks/useSeo'
 import { pick, useI18n } from '../i18n'
 import { routes } from '../routes'
 
 export default function Services() {
   const { t, locale } = useI18n()
   const s = t.servicesPage
-  useSeo({ title: t.meta.services.title, description: t.meta.services.description })
 
   return (
     <>

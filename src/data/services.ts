@@ -6,6 +6,9 @@ export type ServiceSlug = 'web-design' | 'e-commerce' | 'social-media' | 'digita
 export interface ServiceContent {
   /** Short name used in nav, footer, form */
   title: string
+  /** Google title (≈50–60 chars) and description (≈140–160 chars) */
+  seoTitle: string
+  seoDescription: string
   /** One-line value statement (home cards) */
   short: string
   /** Large headline on the service pages */
@@ -34,6 +37,8 @@ export const services: Service[] = [
     content: {
       sq: {
         title: 'Dizajn & Zhvillim Faqesh Interneti',
+        seoTitle: 'Krijim Faqesh Interneti & Web Design | WebLab',
+        seoDescription: 'Dizajn dhe zhvillim faqesh interneti për biznese: faqe korporative, prezantuese dhe landing pages, responsive, të shpejta dhe të optimizuara për Google.',
         short: 'Faqe interneti që e prezantojnë biznesin tuaj me besueshmëri dhe i kthejnë vizitorët në kontakte.',
         headline: 'Faqe interneti që punojnë për biznesin tuaj, edhe kur ju nuk jeni aty.',
         description: [
@@ -73,6 +78,8 @@ export const services: Service[] = [
     content: {
       sq: {
         title: 'Zgjidhje E-commerce',
+        seoTitle: 'Krijim Dyqani Online (E-commerce) | WebLab',
+        seoDescription: 'Dyqane online me katalog produktesh, shportë, checkout të thjeshtë dhe pagesa online. Të ndërtuara për të shitur, në telefon dhe në desktop.',
         short: 'Dyqane online të ndërtuara për të shitur: katalog i qartë, produkte bindëse dhe blerje pa pengesa.',
         headline: 'Dyqane online që e bëjnë blerjen të lehtë dhe shitjen të vazhdueshme.',
         description: [
@@ -112,6 +119,8 @@ export const services: Service[] = [
     content: {
       sq: {
         title: 'Menaxhim i Rrjeteve Sociale',
+        seoTitle: 'Menaxhim i Rrjeteve Sociale (Instagram & Facebook) | WebLab',
+        seoDescription: 'Menaxhim profesional i Instagram dhe Facebook: strategji, kalendar përmbajtjeje, dizajn postimesh dhe stories, si dhe raport mujor me rezultatet.',
         short: 'Prani e qëndrueshme në Instagram dhe Facebook, me përmbajtje që duket profesionale dhe flet me audiencën tuaj.',
         headline: 'Rrjete sociale me strategji, stil të qartë dhe ritëm të qëndrueshëm.',
         description: [
@@ -151,6 +160,8 @@ export const services: Service[] = [
     content: {
       sq: {
         title: 'Zgjidhje Digjitale',
+        seoTitle: 'Ridizajn, Mirëmbajtje & SEO për Faqe Interneti | WebLab',
+        seoDescription: 'Ridizajn faqesh interneti, optimizim shpejtësie, mirëmbajtje e rregullt dhe SEO bazë, që faqja juaj të duket mirë dhe të gjendet në Google.',
         short: 'Ridizajn, mirëmbajtje, shpejtësi dhe SEO bazë për faqe që duhet të performojnë më mirë.',
         headline: 'Faqja juaj ekziston. Tani le ta bëjmë të performojë.',
         description: [

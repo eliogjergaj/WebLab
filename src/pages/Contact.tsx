@@ -1,13 +1,11 @@
 import { InquiryForm } from '../components/ui/InquiryForm'
 import { SocialIcon } from '../components/ui/Icons'
 import { activeSocials, siteConfig } from '../config/site'
-import { useSeo } from '../hooks/useSeo'
 import { useT } from '../i18n'
 
 export default function Contact() {
   const t = useT()
   const c = t.contact
-  useSeo({ title: t.meta.contact.title, description: t.meta.contact.description })
   const { email, phone, whatsapp, location, hours } = siteConfig.contact
   const socials = activeSocials()
 

@@ -1,11 +1,9 @@
 import { PageIntro, Section, SectionHead } from '../components/ui/Section'
-import { useSeo } from '../hooks/useSeo'
 import { useT } from '../i18n'
 
 export default function About() {
   const t = useT()
   const a = t.about
-  useSeo({ title: t.meta.about.title, description: t.meta.about.description })
 
   return (
     <>

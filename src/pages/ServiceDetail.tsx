@@ -4,7 +4,6 @@ import { Link } from '../components/ui/LocaleLink'
 import { ButtonLink, TextLink } from '../components/ui/Button'
 import { Section, SectionHead } from '../components/ui/Section'
 import { getService, services } from '../data/services'
-import { useSeo } from '../hooks/useSeo'
 import { pick, useI18n } from '../i18n'
 import { routes } from '../routes'
 import NotFound from './NotFound'
@@ -22,7 +21,6 @@ function ServiceView({ slug }: { slug: string }) {
   const service = getService(slug)!
   const c = pick(service.content, locale)
   const others = services.filter((s) => s.slug !== service.slug)
-  useSeo({ title: c.title, description: c.short })
 
   return (
     <>

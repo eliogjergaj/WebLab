@@ -1,12 +1,10 @@
 import { ButtonLink, TextLink } from '../components/ui/Button'
-import { useSeo } from '../hooks/useSeo'
 import { useT } from '../i18n'
 import { routes } from '../routes'
 
 export default function NotFound() {
   const t = useT()
   const n = t.notFound
-  useSeo({ title: t.meta.notFound.title, description: t.meta.notFound.description, noindex: true })
 
   return (
     <section className="pb-28 pt-36 sm:pt-48">

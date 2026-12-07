@@ -7,6 +7,7 @@ import { services } from '../../data/services'
 import { pick, useI18n } from '../../i18n'
 import { cn } from '../../lib'
 import { inquiryMailto, submitInquiry, validateInquiry, type Inquiry, type InquiryErrors, type InquiryField } from '../../lib/inquiry'
+import { useHydrated } from '../../hooks/useHydrated'
 import { routes } from '../../routes'
 import { Button } from './Button'
 
@@ -42,10 +43,11 @@ export function InquiryForm() {
   const uid = useId()
   const [params] = useSearchParams()
   const preset = params.get('service')
-  const [values, setValues] = useState<Inquiry>({
-    ...empty,
-    service: services.some((s) => s.slug === preset) ? (preset as string) : '',
-  })
+  // A service chosen via ?service=… is only known in the browser, not in the
+  // prerendered HTML, so it is applied after hydration.
+  const presetService = useHydrated() && services.some((s) => s.slug === preset) ? (preset as string) : ''
+  const [state, setValues] = useState<Inquiry>(empty)
+  const values: Inquiry = { ...state, service: state.service || presetService }
   const [errors, setErrors] = useState<InquiryErrors>({})
   const [touched, setTouched] = useState<Partial<Record<InquiryField, boolean>>>({})
   const [status, setStatus] = useState<Status>('idle')

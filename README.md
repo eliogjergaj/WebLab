@@ -42,11 +42,26 @@ The "Our Work" section has been removed for now. When real projects are ready, a
 - Form submissions include a `language` field (`sq` / `en`), so you know which language to reply in.
 
 ## Logo
-The official logo (`WebLab logo.jpg`) is processed by `scripts/brand-assets.mjs`: crop, resize, and an exact colour-to-alpha conversion for the transparent version (on white it is pixel-identical to the original). Favicons and the OG image are generated from it. If the logo changes:
+The official logo (`WebLab logo.jpg`) is processed by `scripts/brand-assets.mjs`: crop, resize, and an exact colour-to-alpha conversion for the transparent version (on white it is pixel-identical to the original). Favicons and `public/logo.png` are generated from it (the social preview images are designed separately). If the logo changes:
 
 ```bash
 node scripts/brand-assets.mjs "WebLab logo.jpg"
 ```
 
+## SEO & how the build works
+`npm run build` does more than bundle the app:
+
+1. `vite build`: the browser bundle.
+2. `vite build --ssr src/entry-server.tsx`: a build-time renderer.
+3. `scripts/prerender.mjs`: writes **one complete static HTML file per page and language** (20 pages), each with its own title, description, canonical, `hreflang`, Open Graph tags and schema.org JSON-LD, plus `404.html`, `en/404.html`, `sitemap.xml` and `robots.txt`.
+
+Search engines and social networks therefore see the real content without running JavaScript. In the browser React takes over (hydration) and navigation stays instant.
+
+- Page titles/descriptions: `src/i18n/sq.ts` / `en.ts` → `meta`, and `seoTitle` / `seoDescription` per service.
+- Business details for Google (region in titles, address, areas served): `src/config/site.ts` → `business`.
+- All head tags and structured data come from `src/seo.ts`.
+- **`VITE_SITE_URL` must be set** in the hosting settings, otherwise the build warns and skips the sitemap.
+- Social preview images: `public/og-image.jpg` (sq) and `public/og-image-en.jpg` (en), 1200×630.
+
 ## Hosting
-This is a single-page app. Routing fallbacks are included for Netlify (`public/_redirects`), Vercel (`vercel.json`) and Apache/cPanel (`public/.htaccess`).
+Recommended: **Netlify** (`netlify.toml` included: build command, Node 22, cache and security headers; `public/_redirects` serves real 404s). Vercel (`vercel.json`) and Apache/cPanel (`public/.htaccess`) are configured too. Every page is a static file, so no catch-all rewrite is needed.

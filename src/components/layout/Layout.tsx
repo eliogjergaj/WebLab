@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { useLocation } from 'react-router-dom'
+import { useDocumentSeo } from '../../hooks/useSeo'
 import { stripLocale, useT } from '../../i18n'
 import { routes } from '../../routes'
 import { Footer } from './Footer'
@@ -8,6 +9,7 @@ import { Navbar } from './Navbar'
 export function Layout({ children }: { children: ReactNode }) {
   const t = useT()
   const { pathname } = useLocation()
+  useDocumentSeo()
   // no "let's talk" block on the contact page itself
   const showCta = stripLocale(pathname) !== routes.contact
 

@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom'
 import { locales, localizePath, stripLocale, useI18n } from '../../i18n'
+import { useHydrated } from '../../hooks/useHydrated'
 import { cn } from '../../lib'
 
 /** Shqip / English switch — keeps the visitor on the same page. Albanian first. */
@@ -7,6 +8,8 @@ export function LanguageSwitch({ className, full }: { className?: string; full?:
   const { locale, t } = useI18n()
   const { pathname, search, hash } = useLocation()
   const base = stripLocale(pathname)
+  // the prerendered HTML has no query string; add it once the app is running
+  const extra = useHydrated() ? `${search}${hash}` : ''
 
   return (
     <nav aria-label={t.common.language} className={cn('flex items-center gap-4', className)}>
@@ -15,7 +18,7 @@ export function LanguageSwitch({ className, full }: { className?: string; full?:
         return (
           <Link
             key={l.id}
-            to={`${localizePath(base, l.id)}${search}${hash}`}
+            to={`${localizePath(base, l.id)}${extra}`}
             hrefLang={l.htmlLang}
             lang={l.htmlLang}
             aria-current={active ? 'true' : undefined}

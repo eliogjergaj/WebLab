@@ -3,13 +3,11 @@ import { Link } from '../components/ui/LocaleLink'
 import { ButtonLink, TextLink } from '../components/ui/Button'
 import { Section, SectionHead } from '../components/ui/Section'
 import { services } from '../data/services'
-import { useSeo } from '../hooks/useSeo'
 import { pick, useI18n } from '../i18n'
 import { routes } from '../routes'
 
 export default function Home() {
   const { t, locale } = useI18n()
-  useSeo({ title: t.meta.home.title, description: t.meta.home.description, rawTitle: true })
 
   return (
     <>

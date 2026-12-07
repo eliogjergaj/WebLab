@@ -3,30 +3,30 @@ import type { Dictionary } from './sq'
 /** English UI dictionary. Must match the shape of the Albanian one (`Dictionary`). */
 export const en: Dictionary = {
   meta: {
-    siteTitleSuffix: 'WebLab',
     defaultTitle: 'WebLab — Your ideas. Our digital expertise.',
     defaultDescription:
       'WebLab is a digital studio that builds websites and online stores and manages social media for businesses that want to grow.',
     home: {
-      title: 'WebLab — We build digital experiences that grow businesses',
+      title: 'Web Design & Website Development in {region} | WebLab',
       description:
-        'Business websites, online stores and strategic social media management. WebLab helps you build a stronger digital presence.',
+        'WebLab builds professional websites and online stores and manages social media for businesses in {region}. Modern, fast and built to be found on Google.',
     },
     services: {
-      title: 'Services',
-      description: 'Website design and development, e-commerce, social media management and digital solutions for your business.',
+      title: 'Web Design, E-commerce & Social Media Services | WebLab',
+      description:
+        'Website design and development, online stores, social media management, redesign, maintenance and SEO — digital solutions tailored to your business.',
     },
     about: {
-      title: 'About us',
-      description: 'WebLab is a modern digital studio that helps businesses grow through technology and creative thinking.',
+      title: 'About WebLab — Web Design Studio in {region}',
+      description: 'WebLab is a digital studio in {region} that helps businesses grow with well-crafted websites, online stores and social media.',
     },
     contact: {
-      title: 'Contact',
-      description: 'Tell us about your project. We will reply with the next steps and a clear quote.',
+      title: 'Contact — Get a Quote for Your Website | WebLab',
+      description: 'Tell us about your project — a website, an online store or social media. We will reply with the next steps and a clear quote.',
     },
-    privacy: { title: 'Privacy policy', description: 'How WebLab handles the information you share with us.' },
-    terms: { title: 'Terms of use', description: 'Terms of use for the WebLab website.' },
-    notFound: { title: 'Page not found', description: 'The page you are looking for does not exist.' },
+    privacy: { title: 'Privacy Policy | WebLab', description: 'How WebLab collects, uses and protects the information you share with us through the contact form.' },
+    terms: { title: 'Terms of Use | WebLab', description: 'Terms of use for the WebLab website: content, intellectual property and limitation of liability.' },
+    notFound: { title: 'Page Not Found | WebLab', description: 'The page you are looking for does not exist or has been moved.' },
   },
 
   common: {
@@ -55,7 +55,7 @@ export const en: Dictionary = {
   },
 
   hero: {
-    eyebrow: 'Digital studio',
+    eyebrow: 'Web design · Websites · E-commerce',
     note: 'Websites, online stores and social media for businesses that want to grow.',
     titleLead: 'We build digital experiences',
     titleAccent: 'that grow businesses.',

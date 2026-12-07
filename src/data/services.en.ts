@@ -4,6 +4,8 @@ import type { ServiceContent, ServiceSlug } from './services'
 export const servicesEn: Record<ServiceSlug, ServiceContent> = {
   'web-design': {
     title: 'Website Design & Development',
+    seoTitle: 'Website Design & Development | WebLab',
+    seoDescription: 'Website design and development for businesses: corporate sites, presentation sites and landing pages — responsive, fast and optimized for Google.',
     short: 'Websites that present your business with credibility and turn visitors into enquiries.',
     headline: 'Websites that work for your business, even when you’re not there.',
     description: [
@@ -38,6 +40,8 @@ export const servicesEn: Record<ServiceSlug, ServiceContent> = {
 
   'e-commerce': {
     title: 'E-commerce Solutions',
+    seoTitle: 'E-commerce Website Development | WebLab',
+    seoDescription: 'Online stores with product catalogs, a shopping cart, a simple checkout and online payments — built to sell on phones and desktops alike.',
     short: 'Online stores built to sell: a clear catalog, convincing products and a smooth checkout.',
     headline: 'Online stores that make buying easy and selling consistent.',
     description: [
@@ -72,6 +76,8 @@ export const servicesEn: Record<ServiceSlug, ServiceContent> = {
 
   'social-media': {
     title: 'Social Media Management',
+    seoTitle: 'Social Media Management (Instagram & Facebook) | WebLab',
+    seoDescription: 'Professional Instagram and Facebook management: strategy, a content calendar, post and story design, and a monthly report with results.',
     short: 'A consistent presence on Instagram and Facebook, with content that looks professional and speaks to your audience.',
     headline: 'Social media with a strategy, a clear style and a steady rhythm.',
     description: [
@@ -106,6 +112,8 @@ export const servicesEn: Record<ServiceSlug, ServiceContent> = {
 
   'digital-solutions': {
     title: 'Digital Solutions',
+    seoTitle: 'Website Redesign, Maintenance & SEO | WebLab',
+    seoDescription: 'Website redesign, speed optimization, regular maintenance and basic SEO, so your website looks right and gets found on Google.',
     short: 'Redesign, maintenance, speed and basic SEO for websites that need to perform better.',
     headline: 'Your website exists. Now let’s make it perform.',
     description: [
