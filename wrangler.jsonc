@@ -1,0 +1,21 @@
+{
+  // Cloudflare Workers — static site (no server code).
+  // Dashboard: Workers & Pages → Create → Import a repository
+  //   Build command:  npm run build
+  //   Deploy command: npx wrangler deploy
+  //   Build variables: VITE_SITE_URL, VITE_FORM_ENDPOINT
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "weblab",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // /services is served from services/index.html; /services/ redirects to /services
+    // (matches the canonical URLs declared to Google)
+    "html_handling": "drop-trailing-slash",
+    // unknown addresses get the nearest 404.html (en/404.html under /en) with HTTP 404
+    "not_found_handling": "404-page"
+  },
+  // the site is served on your own domain; no *.workers.dev copy competing in Google
+  "workers_dev": false,
+  "preview_urls": true
+}

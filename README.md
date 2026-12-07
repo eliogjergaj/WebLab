@@ -64,4 +64,24 @@ Search engines and social networks therefore see the real content without runnin
 - Social preview images: `public/og-image.jpg` (sq) and `public/og-image-en.jpg` (en), 1200×630.
 
 ## Hosting
-Recommended: **Netlify** (`netlify.toml` included: build command, Node 22, cache and security headers; `public/_redirects` serves real 404s). Vercel (`vercel.json`) and Apache/cPanel (`public/.htaccess`) are configured too. Every page is a static file, so no catch-all rewrite is needed.
+The site is hosted on **Cloudflare Workers** (static assets, no server code). Configuration: `wrangler.jsonc`.
+
+- `html_handling: drop-trailing-slash`: `/services` is served directly and `/services/` redirects to it, matching the canonical URLs.
+- `not_found_handling: 404-page`: unknown addresses get `404.html` (or `en/404.html` under `/en`) with HTTP 404.
+- `public/_headers`: long-term caching for `/assets/*` plus security headers.
+- `public/.assetsignore`: keeps `.htaccess` out of the upload.
+- `.node-version`: Node 22 for the build.
+
+**Setup (once):** Cloudflare dashboard → Workers & Pages → Create → Import a repository → `eliogjergaj/WebLab`.
+
+| Setting | Value |
+|---|---|
+| Build command | `npm run build` |
+| Deploy command | `npx wrangler deploy` |
+| Build variables | `VITE_SITE_URL` = `https://your-domain`, `VITE_FORM_ENDPOINT` = your Formspree URL |
+
+Important: these must be **build** variables (Vite writes them into the pages at build time), not runtime variables. Then Settings → Domains & Routes → add your custom domain (the domain's DNS must be on Cloudflare). Every push to `main` deploys automatically.
+
+Local check: `npm run build && npx wrangler dev`.
+
+Vercel (`vercel.json`) and Apache/cPanel (`public/.htaccess`) configurations are kept as alternatives.

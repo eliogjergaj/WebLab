@@ -1,4 +1,0 @@
-# Netlify. Every page is a prerendered static file; these rules apply only
-# when no file exists, and answer with a real HTTP 404.
-/en/*   /en/404.html   404
-/*      /404.html      404
